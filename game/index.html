@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainword — Every word starts where the last one ended</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="app">
+  <header class="topbar">
+    <div class="brand">CHAIN<span>WORD</span></div>
+    <div class="stat"><label>SCORE</label><strong id="score">0</strong><small>target 150</small></div>
+    <div class="stat"><label>TIME</label><strong id="time">2:00</strong></div>
+    <div class="stat"><label>CHAIN</label><strong id="chain">x1</strong><small id="chain-note">first word free</small></div>
+  </header>
+
+  <div id="chain-banner" class="chain-banner">Next word must start with <b id="chain-letter">ANY LETTER</b></div>
+
+  <section id="screen-title" class="screen">
+    <h1>CHAIN<span>WORD</span></h1>
+    <p class="tagline">Every word starts where the last one ended.</p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><b>Click tiles</b> that touch each other (side or corner) to spell a word of 3 or more letters.</li>
+        <li><b>Press ENTER or SUBMIT.</b> Real words score; the letters are replaced with fresh ones.</li>
+        <li><b>THE CHAIN RULE:</b> your next word must <b>start with the last letter</b> of the word you just played. Example: <b>CAT &rarr; TIGER &rarr; RAIN</b>.</li>
+        <li>Each chained word raises your multiplier: x2, x3, x4, up to <b>x5</b>. Break the chain and it drops back to x1.</li>
+        <li>Rare letters pay more: Q and Z are worth 10, J and X are worth 8.</li>
+        <li><b>Stuck?</b> If the board spells no word starting with the chain letter, press <b>RESHUFFLE (R)</b> — 3 per round, the chain survives.</li>
+      <li>Score <b>150 points in 2 minutes</b> to win the round.</li>
+      </ol>
+      <p class="controls"><b>Controls:</b> mouse — click tiles &middot; ENTER — submit word &middot; ESC — clear &middot; R — reshuffle &middot; H — help</p>
+    </div>
+    <button id="btn-start" class="big-btn">PLAY — 2 MINUTES</button>
+    <p class="foot">A word game about chains, not clones. All words are plain English.</p>
+  </section>
+
+  <section id="screen-play" class="screen hidden">
+    <div id="board" class="board" role="grid" aria-label="Letter board"></div>
+    <div class="wordbar">
+      <div id="current-word" class="current-word" aria-live="polite">&nbsp;</div>
+      <button id="btn-submit" class="btn">SUBMIT (Enter)</button>
+      <button id="btn-clear" class="btn ghost">CLEAR (Esc)</button>
+      <button id="btn-shuffle" class="btn ghost">RESHUFFLE (R) · 3 left</button>
+    </div>
+    <p id="message" class="message" role="status">Spell a word of 3+ letters. First word can start anywhere.</p>
+    <div class="played">
+      <span>WORDS PLAYED:</span>
+      <span id="played-list">—</span>
+    </div>
+  </section>
+
+  <section id="screen-end" class="screen hidden">
+    <h1 id="end-title">TIME UP</h1>
+    <p id="end-line" class="tagline"></p>
+    <div class="end-stats">
+      <div class="stat big"><label>FINAL SCORE</label><strong id="end-score">0</strong></div>
+      <div class="stat big"><label>BEST WORD</label><strong id="end-best">—</strong></div>
+      <div class="stat big"><label>LONGEST CHAIN</label><strong id="end-chain">0</strong></div>
+      <div class="stat big"><label>WORDS PLAYED</label><strong id="end-count">0</strong></div>
+    </div>
+    <button id="btn-again" class="big-btn">PLAY AGAIN</button>
+    <p class="foot">Tip for the judge: the chain rule is the twist — every word must start with the last letter of the one before it.</p>
+  </section>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
